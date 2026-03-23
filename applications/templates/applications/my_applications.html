@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    /* Page Header */
+    .applications-header {
+        text-align: center;
+        margin: 40px 0 30px;
+    }
+
+    .applications-header h2 {
+        font-size: 32px;
+        color: #064E3B;
+        margin-bottom: 6px;
+    }
+
+    .applications-header p {
+        color: #475569;
+        font-size: 15px;
+    }
+
+    /* Applications Container */
+    .applications-container {
+        max-width: 900px;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding-bottom: 60px;
+    }
+
+    /* Application Card */
+    .application-card {
+        background: #ffffff;
+        padding: 24px 28px;
+        border-radius: 14px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .application-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .application-card h3 {
+        font-size: 20px;
+        color: #020617;
+        margin-bottom: 10px;
+    }
+
+    .application-card p {
+        font-size: 14px;
+        color:#064E3B;
+        margin: 4px 0;
+    }
+
+    .application-meta {
+        margin-top: 12px;
+        font-size: 13px;
+        color: #64748b;
+    }
+
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        color: #64748b;
+        font-size: 15px;
+        margin-top: 50px;
+    }
+</style>
+
+<!-- Header -->
+<section class="applications-header">
+    <h2>My Applications</h2>
+    <p>Track all jobs you have applied for</p>
+</section>
+
+<!-- Applications List -->
+<section class="applications-container">
+{% for app in applications %}
+    <div class="application-card">
+        <h3>{{ app.position }}</h3>
+
+        <p><strong>Name:</strong> {{ app.full_name }}</p>
+        <p><strong>Email:</strong> {{ app.email }}</p>
+
+        <div class="application-meta">
+            📅 Applied on {{ app.applied_at }}
+        </div>
+    </div>
+{% empty %}
+    <div class="empty-state">
+        You have not applied to any jobs yet.
+    </div>
+{% endfor %}
+</section>
+
+{% endblock %}

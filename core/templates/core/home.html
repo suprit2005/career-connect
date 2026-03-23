@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .hero {
+        text-align: center;
+        padding: 80px 20px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+        margin-bottom: 16px;
+    }
+
+    .hero p {
+        font-size: 18px;
+        color: #475569;
+        max-width: 600px;
+        margin: auto;
+    }
+
+    .hero a {
+        display: inline-block;
+        margin-top: 24px;
+        padding: 12px 24px;
+        background:#064E3B;
+        color: white;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .hero a:hover {
+        background:#064E3B;
+    }
+
+ 
+.popup-success {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #16a34a;
+  color: white;
+  padding: 14px 22px;
+  border-radius: 6px;
+  font-weight: 500;
+  z-index: 9999;
+  animation: fadeOut 4s forwards;
+}
+
+@keyframes fadeOut {
+  0% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; display: none; }
+}
+</style>
+</style>
+
+{% if messages %}
+  {% for message in messages %}
+    <script>alert("{{ message }}");</script>
+  {% endfor %}
+{% endif %}
+
+{% if messages %}
+  {% for message in messages %}
+    <script>alert("{{ message }}");</script>
+  {% endfor %}
+{% endif %}
+
+
+
+<div class="hero">
+    <h1>Find Your Dream Job</h1>
+    <p>
+        CareerConnect helps students and professionals find jobs and internships
+        from trusted companies.
+    </p>
+    <a href="/jobs/" style="background-color: #16a34a;">Explore Careers</a>
+</div>
+
+{% endblock %}

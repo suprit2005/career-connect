@@ -1,0 +1,219 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+
+.dashboard-container {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 20px;
+    font-family: "Inter", sans-serif;
+    color: #064e3b;
+}
+
+.dashboard-header {
+    margin-bottom: 30px;
+}
+
+.dashboard-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.dashboard-header p {
+    font-size: 15px;
+    color: #065f46;
+}
+
+.card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.stat-box {
+    background: #ecfdf5;
+    padding: 20px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.stat-box h4 {
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: #047857;
+}
+
+.stat-box span {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.recent-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.recent-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 14px;
+}
+
+.recent-list li:last-child {
+    border-bottom: none;
+}
+
+.chart-wrapper {
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    text-decoration: none;
+    padding: 12px 22px;
+    background: #10b981;
+    color: white;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.action-btn.secondary {
+    background: #047857;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+    .dashboard-header h2 {
+        font-size: 22px;
+    }
+}
+</style>
+
+<div class="dashboard-container">
+
+    <!-- HEADER -->
+    <div class="dashboard-header">
+        <h2>Hi, {{ request.user.username }} 👋</h2>
+        <p>Track your job & internship applications</p>
+    </div>
+
+    <!-- STATS -->
+    <div class="card">
+        <div class="stats-grid">
+            <div class="stat-box">
+                <h4>Total Applications</h4>
+                <span>{{ total_applications }}</span>
+            </div>
+            <div class="stat-box">
+                <h4>Pending</h4>
+                <span>{{ pending_count }}</span>
+            </div>
+            <div class="stat-box">
+                <h4>Shortlisted</h4>
+                <span>{{ shortlisted_count }}</span>
+            </div>
+            <div class="stat-box">
+                <h4>Rejected</h4>
+                <span>{{ rejected_count }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- RECENT APPLICATIONS -->
+    <div class="card">
+        <h3>Recent Applications</h3>
+
+        {% if recent_apps %}
+            <ul class="recent-list">
+                {% for app in recent_apps %}
+                    <li>
+                        <strong>{{ app.position }}</strong> —
+                        {{ app.status }} —
+                        {{ app.applied_at|date:"d M Y" }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No applications yet.</p>
+        {% endif %}
+    </div>
+
+    <!-- CHART -->
+    <div class="card">
+        <h3>Applications by Role</h3>
+        <div class="chart-wrapper">
+            <canvas id="myChart"></canvas>
+        </div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="card">
+        <h3>Quick Actions</h3>
+        <div class="actions">
+            <a href="{% url 'applications:my_applications' %}" class="action-btn">
+                View All Applications
+            </a>
+            <a href="/jobs/" class="action-btn secondary">
+                Explore Jobs
+            </a>
+        </div>
+    </div>
+
+</div>
+
+<div id="labels-data">{{ labels|json_script:"labels-data" }}</div>
+<div id="values-data">{{ data|json_script:"values-data" }}</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const labels = JSON.parse(document.getElementById("labels-data").textContent);
+const values = JSON.parse(document.getElementById("values-data").textContent);
+
+const ctx = document.getElementById("myChart");
+
+new Chart(ctx, {
+    type: "pie",
+    data: {
+        labels: labels,
+        datasets: [{
+            data: values,
+            backgroundColor: [
+                "#34D399",
+                "#60A5FA",
+                "#FBBF24",
+                "#F87171",
+                "#A78BFA"
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false
+    }
+});
+</script>
+
+{% endblock %}

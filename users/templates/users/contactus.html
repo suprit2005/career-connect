@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .contact-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 70vh;
+    }
+
+    .contact-card {
+        background: #ffffff;
+        padding: 30px 40px;
+        border-radius: 12px;
+        width: 100%;
+        max-width: 500px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        text-align: center;
+    }
+
+    .contact-card h2 {
+        margin-bottom: 20px;
+        color:#064E3B;
+        font-size: 26px;
+        font-weight: 700;
+    }
+
+    .contact-card input,
+    .contact-card textarea {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border-radius: 6px;
+        border: 1px solid #cbd5e1;
+        font-size: 15px;
+    }
+
+    .contact-card textarea {
+        resize: none;
+        height: 120px;
+    }
+
+    .contact-card button {
+        width: 100%;
+        padding: 12px;
+        background: #34D399;
+        border: none;
+        border-radius: 6px;
+        color: #064E3B;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    .contact-card button:hover {
+        background:#34D399;
+        color: white;
+    }
+</style>
+
+<div class="contact-wrapper">
+    <div class="contact-card">
+        <h2>Contact Our Team</h2>
+
+        <form method="post" action="{% url 'users:send_email' %}">
+            {% csrf_token %}
+
+            <input type="text" name="name" placeholder="Your Name" required>
+
+            <input type="email" name="email" placeholder="Your Email" required>
+
+            <textarea name="message" placeholder="Your Message" required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

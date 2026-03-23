@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .logout-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 70vh;
+    }
+
+    .logout-card {
+        background: #ffffff;
+        padding: 40px;
+        border-radius: 14px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        text-align: center;
+        width: 420px;
+    }
+
+    .logout-card h1 {
+        font-size: 26px;
+        color:#064E3B;
+        margin-bottom: 12px;
+    }
+
+    .logout-card p {
+        font-size: 15px;
+        color: #475569;
+        margin-bottom: 26px;
+    }
+
+    .login-again-btn {
+        display: inline-block;
+        padding: 12px 26px;
+        background: red;
+        color: #ffffff;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: background 0.3s ease;
+    }
+
+    .login-again-btn:hover {
+        background: #1d4ed8;
+    }
+</style>
+
+<div class="logout-wrapper">
+    <div class="logout-card">
+        <h1>Logged Out Successfully</h1>
+        <p>You have been successfully logged out.  
+           Want to login again?</p>
+
+        <a href="{% url 'users:login' %}" class="login-again-btn">
+            Login Again
+        </a>
+    </div>
+</div>
+
+{% endblock %}
